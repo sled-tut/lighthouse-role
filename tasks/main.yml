@@ -20,6 +20,8 @@
     version: master
     dest: "{{ lighthouse_location_dir }}"
     force: true
+  become: true
+  become_user: "nginx"
 - name: Lighthouse | Create lighthouse config
   become: true
   ansible.builtin.template:
