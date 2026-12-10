@@ -14,6 +14,8 @@
     repo: "{{ lighthouse_vcs }}"
     version: master
     dest: "{{ lighthouse_location_dir }}"
+    force: true
+    safe_directory: true
 - name: Lighthouse | Create lighthouse config
   become: true
   ansible.builtin.template:
