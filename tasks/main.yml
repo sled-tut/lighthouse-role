@@ -8,6 +8,11 @@
     mode: '0755'
     owner: nginx
     group: nginx
+- name: Add Lighthouse to safe.directory
+  community.general.git_config:
+    name: safe.directory
+    scope: global
+    value: "{{ lighthouse_location_dir }}"
 - name: Lighthouse | Clone from Git
   become: true
   ansible.builtin.git:
@@ -15,7 +20,6 @@
     version: master
     dest: "{{ lighthouse_location_dir }}"
     force: true
-    safe_directory: true
 - name: Lighthouse | Create lighthouse config
   become: true
   ansible.builtin.template:
